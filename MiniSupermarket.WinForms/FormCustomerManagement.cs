@@ -1,18 +1,17 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using System.Windows.Forms;
 
 namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7146/api/")
-        };
+        private static HttpClient Client => ApiClientService.AuthenticatedClient;
 
         public FormCustomerManagement()
         {
             InitializeComponent();
+            btnDelete.Enabled = SessionManager.IsAdmin;
+            Text = $"Quản lý khách hàng - {SessionManager.CurrentRole}";
         }
 
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
@@ -26,7 +25,7 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                var customers = await _client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                var customers = await Client.GetFromJsonAsync<List<CustomerDto>>("customers");
                 dgvCustomers.DataSource = customers;
             }
             catch (Exception ex)
@@ -56,7 +55,12 @@ namespace MiniSupermarket.WinForms
 
         private async void btnAdd_Click(object sender, EventArgs e)
         {
-            int.TryParse(txtRewardPoints.Text, out int points);
+            if (!int.TryParse(txtRewardPoints.Text, out int points) && !string.IsNullOrWhiteSpace(txtRewardPoints.Text))
+            {
+                MessageBox.Show("Điểm tích lũy phải là số nguyên.", "Dữ liệu không hợp lệ",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             var newCustomer = new
             {
@@ -67,16 +71,19 @@ namespace MiniSupermarket.WinForms
                 MembershipRank = string.IsNullOrWhiteSpace(cboMembershipRank.Text) ? "Chuẩn" : cboMembershipRank.Text
             };
 
-            var response = await _client.PostAsJsonAsync("customers", newCustomer);
-            if (response.IsSuccessStatusCode)
+            try
             {
-                MessageBox.Show("Thêm khách hàng mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                await LoadCustomersAsync();
-                ClearInputs();
+                using var response = await Client.PostAsJsonAsync("customers", newCustomer);
+                if (await ApiClientService.ConfirmSuccessAsync(response, "Thêm mới thất bại! Kiểm tra lại thông tin hoặc số điện thoại bị trùng."))
+                {
+                    MessageBox.Show("Thêm khách hàng mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await LoadCustomersAsync();
+                    ClearInputs();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Thêm mới thất bại! Kiểm tra lại thông tin hoặc số điện thoại bị trùng.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -89,7 +96,12 @@ namespace MiniSupermarket.WinForms
             }
 
             int id = int.Parse(txtCustomerId.Text);
-            int.TryParse(txtRewardPoints.Text, out int points);
+            if (!int.TryParse(txtRewardPoints.Text, out int points) && !string.IsNullOrWhiteSpace(txtRewardPoints.Text))
+            {
+                MessageBox.Show("Điểm tích lũy phải là số nguyên.", "Dữ liệu không hợp lệ",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             var updateCustomer = new
             {
@@ -101,16 +113,19 @@ namespace MiniSupermarket.WinForms
                 MembershipRank = string.IsNullOrWhiteSpace(cboMembershipRank.Text) ? "Chuẩn" : cboMembershipRank.Text
             };
 
-            var response = await _client.PutAsJsonAsync($"customers/{id}", updateCustomer);
-            if (response.IsSuccessStatusCode)
+            try
             {
-                MessageBox.Show("Cập nhật khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                await LoadCustomersAsync();
-                ClearInputs();
+                using var response = await Client.PutAsJsonAsync($"customers/{id}", updateCustomer);
+                if (await ApiClientService.ConfirmSuccessAsync(response, "Cập nhật thất bại!"))
+                {
+                    MessageBox.Show("Cập nhật khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    await LoadCustomersAsync();
+                    ClearInputs();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Cập nhật thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -126,16 +141,19 @@ namespace MiniSupermarket.WinForms
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa khách hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm == DialogResult.Yes)
             {
-                var response = await _client.DeleteAsync($"customers/{id}");
-                if (response.IsSuccessStatusCode)
+                try
                 {
-                    MessageBox.Show("Xóa khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    await LoadCustomersAsync();
-                    ClearInputs();
+                    using var response = await Client.DeleteAsync($"customers/{id}");
+                    if (await ApiClientService.ConfirmSuccessAsync(response, "Xóa thất bại!"))
+                    {
+                        MessageBox.Show("Xóa khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        await LoadCustomersAsync();
+                        ClearInputs();
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -151,12 +169,12 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var result = await _client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={Uri.EscapeDataString(keyword)}");
+                var result = await Client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={Uri.EscapeDataString(keyword)}");
                 dgvCustomers.DataSource = result;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("Không tìm thấy khách hàng phù hợp!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(ex.Message, "Lỗi tìm kiếm", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

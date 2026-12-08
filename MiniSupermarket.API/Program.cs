@@ -1,21 +1,65 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
-// Thêm Controllers và dịch vụ Swagger Gen
+var builder = WebApplication.CreateBuilder(args);
+var secret = builder.Configuration["JwtSettings:Secret"];
+var keyBytes = secret is null && builder.Environment.IsDevelopment()
+    ? RandomNumberGenerator.GetBytes(32)
+    : Encoding.UTF8.GetBytes(secret ?? string.Empty);
+if (keyBytes.Length < 32)
+{
+    throw new InvalidOperationException("JwtSettings:Secret must contain at least 32 UTF-8 bytes.");
+}
+
+var key = new SymmetricSecurityKey(keyBytes);
+builder.Services.AddSingleton(new SigningCredentials(key, SecurityAlgorithms.HmacSha256));
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            IssuerSigningKey = key,
+            ValidateIssuerSigningKey = true,
+            ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+            ValidIssuer = "MiniSupermarket.API",
+            ValidAudience = "MiniSupermarket.Client",
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(); // Bắt buộc phải có dòng này
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Dán JWT nhận được khi đăng nhập."
+    });
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecurityScheme
+        {
+            Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+        }] = []
+    });
+});
 
 var app = builder.Build();
-
-// Cấu hình sử dụng Swagger ở môi trường phát triển
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(); // Bắt buộc phải có dòng này để bật giao diện web
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
-

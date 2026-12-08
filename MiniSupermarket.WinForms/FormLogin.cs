@@ -59,7 +59,7 @@ public sealed class FormLogin : Form
             }
 
             txtPass.Clear();
-            using var mainForm = new FormCategoryManagement();
+            using var mainForm = new FormMainMenu();
             Hide();
             mainForm.ShowDialog();
             Show();

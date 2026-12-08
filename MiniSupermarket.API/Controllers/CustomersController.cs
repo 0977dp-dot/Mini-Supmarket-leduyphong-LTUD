@@ -1,93 +1,110 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using MiniSupermarket.API.Data;
 using MiniSupermarket.API.Models;
 
-namespace MiniSupermarket.API.Controllers
+namespace MiniSupermarket.API.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+[Authorize(Roles = "Admin,Cashier")]
+public class CustomersController(SupermarketDbContext context) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    [Authorize(Roles = "Admin,Cashier")]
-    public class CustomersController : ControllerBase
+    [HttpGet]
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
-        private static readonly List<Customer> _customers = new()
-        {
-            new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "Quận 1, TP. HCM", RewardPoints = 150, MembershipRank = "Vàng" },
-            new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "Quận 3, TP. HCM", RewardPoints = 50, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "Quận Gò Vấp, TP. HCM", RewardPoints = 10, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0988456789", Address = "Quận Bình Thạnh, TP. HCM", RewardPoints = 520, MembershipRank = "Bạch Kim" },
-            new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "Quận Phú Nhuận, TP. HCM", RewardPoints = 80, MembershipRank = "Bạc" }
-        };
+        var customers = await context.Customers.AsNoTracking()
+            .OrderBy(customer => customer.CustomerId)
+            .ToListAsync(cancellationToken);
+        return Ok(customers);
+    }
 
-        [HttpGet]
-        public IActionResult GetAll()
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken)
+    {
+        var customer = await context.Customers.AsNoTracking()
+            .SingleOrDefaultAsync(customer => customer.CustomerId == id, cancellationToken);
+        return customer is null
+            ? NotFound(new { message = "Không tìm thấy khách hàng!" })
+            : Ok(customer);
+    }
+
+    [HttpGet("search")]
+    public async Task<IActionResult> Search([FromQuery] string keyword, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
         {
-            return Ok(_customers);
+            return BadRequest(new { message = "Vui lòng nhập tên hoặc số điện thoại cần tìm!" });
         }
 
-        [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        var customers = await context.Customers.AsNoTracking()
+            .Where(customer => customer.CustomerName.Contains(keyword) || customer.PhoneNumber.Contains(keyword))
+            .OrderBy(customer => customer.CustomerId)
+            .ToListAsync(cancellationToken);
+        return Ok(customers);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(Customer request, CancellationToken cancellationToken)
+    {
+        var customer = new Customer();
+        CopyDetails(request, customer);
+        context.Customers.Add(customer);
+        return await SaveCustomerAsync(customer, isNew: true, cancellationToken);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, Customer request, CancellationToken cancellationToken)
+    {
+        var customer = await context.Customers.FindAsync([id], cancellationToken);
+        if (customer is null)
         {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
-            if (customer == null)
-                return NotFound(new { message = "Không tìm thấy khách hàng!" });
-            return Ok(customer);
+            return NotFound(new { message = "Không tìm thấy khách hàng cần sửa!" });
         }
 
-        [HttpGet("search")]
-        public IActionResult Search([FromQuery] string keyword)
+        CopyDetails(request, customer);
+        return await SaveCustomerAsync(customer, isNew: false, cancellationToken);
+    }
+
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var customer = await context.Customers.FindAsync([id], cancellationToken);
+        if (customer is null)
         {
-            if (string.IsNullOrWhiteSpace(keyword))
-                return BadRequest(new { message = "Vui lòng nhập tên hoặc số điện thoại cần tìm!" });
-
-            var result = _customers
-                .Where(c => c.CustomerName.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-                         || c.PhoneNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
-            return Ok(result);
+            return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
         }
 
-        [HttpPost]
-        public IActionResult Create([FromBody] Customer newCustomer)
+        context.Customers.Remove(customer);
+        await context.SaveChangesAsync(cancellationToken);
+        return NoContent();
+    }
+
+    private async Task<IActionResult> SaveCustomerAsync(Customer customer, bool isNew, CancellationToken cancellationToken)
+    {
+        try
         {
-            if (string.IsNullOrWhiteSpace(newCustomer.CustomerName) || string.IsNullOrWhiteSpace(newCustomer.PhoneNumber))
-                return BadRequest(new { message = "Tên khách hàng và số điện thoại không được để trống!" });
-
-            if (_customers.Any(c => c.PhoneNumber == newCustomer.PhoneNumber))
-                return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
-
-            newCustomer.CustomerId = _customers.Count > 0 ? _customers.Max(c => c.CustomerId) + 1 : 1;
-            _customers.Add(newCustomer);
-
-            return CreatedAtAction(nameof(GetById), new { id = newCustomer.CustomerId }, newCustomer);
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            return Conflict(new { message = "Số điện thoại này đã tồn tại trong hệ thống!" });
         }
 
-        [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Customer updateCustomer)
-        {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
-            if (customer == null)
-                return NotFound(new { message = "Không tìm thấy khách hàng cần sửa!" });
+        return isNew
+            ? CreatedAtAction(nameof(GetById), new { id = customer.CustomerId }, customer)
+            : NoContent();
+    }
 
-            customer.CustomerName = updateCustomer.CustomerName;
-            customer.PhoneNumber = updateCustomer.PhoneNumber;
-            customer.Address = updateCustomer.Address;
-            customer.RewardPoints = updateCustomer.RewardPoints;
-            customer.MembershipRank = updateCustomer.MembershipRank;
-
-            return NoContent();
-        }
-
-        [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
-        public IActionResult Delete(int id)
-        {
-            var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
-            if (customer == null)
-                return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
-
-            _customers.Remove(customer);
-            return NoContent();
-        }
+    private static void CopyDetails(Customer source, Customer destination)
+    {
+        destination.CustomerName = source.CustomerName;
+        destination.PhoneNumber = source.PhoneNumber;
+        destination.Address = source.Address;
+        destination.RewardPoints = source.RewardPoints;
+        destination.MembershipRank = source.MembershipRank;
     }
 }

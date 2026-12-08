@@ -1,10 +1,16 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using MiniSupermarket.API.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is required.");
+builder.Services.AddDbContext<SupermarketDbContext>(options => options.UseSqlServer(connectionString));
+
 var secret = builder.Configuration["JwtSettings:Secret"];
 var keyBytes = secret is null && builder.Environment.IsDevelopment()
     ? RandomNumberGenerator.GetBytes(32)

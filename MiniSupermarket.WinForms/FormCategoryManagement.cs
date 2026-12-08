@@ -12,26 +12,6 @@ namespace MiniSupermarket.WinForms
             InitializeComponent();
             btnDelete.Enabled = SessionManager.IsAdmin;
             Text = $"Quản lý nhóm hàng - {SessionManager.CurrentRole}";
-            var customersButton = new Button
-            {
-                Text = "Khách hàng",
-                Location = new Point(680, 12),
-                Size = new Size(105, 23)
-            };
-            customersButton.Click += (_, _) =>
-            {
-                using var customersForm = new FormCustomerManagement();
-                customersForm.ShowDialog(this);
-            };
-            var logoutButton = new Button
-            {
-                Text = "Đăng xuất",
-                Location = new Point(12, 241),
-                Size = new Size(90, 23)
-            };
-            logoutButton.Click += (_, _) => Close();
-            Controls.Add(customersButton);
-            Controls.Add(logoutButton);
         }
 
         // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng

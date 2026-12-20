@@ -10,6 +10,7 @@ internal static class ApiClientService
     private static readonly HttpClient LoginClient = new() { BaseAddress = ApiAddress };
     public static HttpClient AuthenticatedClient { get; } =
         new(new BearerTokenHandler()) { BaseAddress = ApiAddress };
+    public static HttpClient Client => AuthenticatedClient;
 
     public static async Task<bool> LoginAsync(string username, string password)
     {
@@ -28,6 +29,7 @@ internal static class ApiClientService
         }
 
         SessionManager.JwtToken = session.Token;
+        SessionManager.CurrentUsername = username;
         SessionManager.CurrentRole = session.Role;
         return true;
     }

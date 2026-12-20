@@ -79,7 +79,15 @@ public class CustomersController(SupermarketDbContext context) : ControllerBase
         }
 
         context.Customers.Remove(customer);
-        await context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
+        {
+            return Conflict(new { message = "Không thể xóa khách hàng đã phát sinh đơn hàng." });
+        }
+
         return NoContent();
     }
 

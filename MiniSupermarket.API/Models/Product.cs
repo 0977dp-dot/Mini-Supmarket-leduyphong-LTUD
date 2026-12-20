@@ -15,7 +15,7 @@ public class Product
     [Required, StringLength(150)]
     public string ProductName { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column("SellingPrice", TypeName = "decimal(18,2)")]
     public decimal Price { get; set; }
 
     public int StockQuantity { get; set; }

@@ -56,8 +56,7 @@ public class CategoriesController(SupermarketDbContext context) : ControllerBase
             Description = request.Description
         };
         context.Categories.Add(category);
-        await context.SaveChangesAsync(cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { id = category.CategoryId }, category);
+        return await SaveCategoryAsync(category, isNew: true, cancellationToken);
     }
 
     [HttpPut("{id}")]
@@ -72,8 +71,7 @@ public class CategoriesController(SupermarketDbContext context) : ControllerBase
 
         category.CategoryName = request.CategoryName;
         category.Description = request.Description;
-        await context.SaveChangesAsync(cancellationToken);
-        return NoContent();
+        return await SaveCategoryAsync(category, isNew: false, cancellationToken);
     }
 
     [HttpDelete("{id}")]
@@ -111,5 +109,21 @@ public class CategoriesController(SupermarketDbContext context) : ControllerBase
     public IActionResult GetStaffPos()
     {
         return Ok(new { message = "Màn hình POS thu ngân đã sẵn sàng." });
+    }
+
+    private async Task<IActionResult> SaveCategoryAsync(Category category, bool isNew, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            return Conflict(new { message = "Tên nhóm hàng đã tồn tại trong hệ thống!" });
+        }
+
+        return isNew
+            ? CreatedAtAction(nameof(GetById), new { id = category.CategoryId }, category)
+            : NoContent();
     }
 }

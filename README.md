@@ -41,7 +41,7 @@ Hệ thống sử dụng mô hình Client - Server:
 1. Clone repository từ GitHub về máy tính.
 2. Mở file `Mini-Supmarket-leduyphong.sln` bằng Visual Studio.
 3. Cấu hình `ConnectionStrings:DefaultConnection` trỏ đến SQL Server của bạn.
-4. Restore NuGet Packages và chạy `dotnet ef database update --project MiniSupermarket.API --startup-project MiniSupermarket.API` để tạo/cập nhật schema.
+4. Restore NuGet Packages và chạy `dotnet ef database update --project MiniSupermarket.API -- --environment Development` để tạo/cập nhật schema.
 5. Build Solution để kiểm tra lỗi.
 6. Cấu hình MiniSupermarket.API và MiniSupermarket.WinForms chạy đồng thời.
 7. Nhấn F5 để khởi chạy chương trình.
@@ -87,29 +87,64 @@ Backend sử dụng SQL Server thông qua Entity Framework Core. Các thay đổ
 | **Warehouse** | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` |
 
 ### 4. Tài khoản kiểm thử
-Tất cả tài khoản mẫu đều sử dụng mật khẩu ban đầu `123456`.
 
-| STT | Username | Họ và tên | Vai trò |
-|---|---|---|---|
-| 1 | `admin01` | Nguyễn Quản Trị | Admin |
-| 2 | `admin02` | Trần Giám Đốc | Admin |
-| 3 | `cashier01` | Lê Thu Ngân | Cashier |
-| 4 | `cashier02` | Phạm Bán Hàng | Cashier |
-| 5 | `cashier03` | Hoàng Thu Ngân | Cashier |
-| 6 | `cashier04` | Vũ Thị Quầy | Cashier |
-| 7 | `cashier05` | Đỗ Bán Lẻ | Cashier |
-| 8 | `ware01` | Ngô Quản Kho | Warehouse |
-| 9 | `ware02` | Bùi Kiểm Kê | Warehouse |
-| 10 | `ware03` | Dương Thủ Kho | Warehouse |
-| 11 | `ware04` | Lý Nhập Hàng | Warehouse |
-| 12 | `admin_backup` | Đặng Hỗ Trợ | Admin |
-| 13 | `cashier06` | Hồ Ca Chiều | Cashier |
-| 14 | `ware05` | Trương Vận Chuyển | Warehouse |
-| 15 | `supervisor` | Mai Giám Sát | Admin |
+Mật khẩu mẫu là `123456`.
 
+- Admin: `admin`, `admin02`.
+- Cashier: `cashier`, `cashier02` đến `cashier08`.
+- Warehouse: `warehouse01` đến `warehouse05` (tài khoản `warehouse05` được seed ở trạng thái khóa, Admin có thể kích hoạt).
 ## 10. THÔNG TIN SINH VIÊN
 
 - Họ và tên: Lê Duy Phong
 - MSSV:2124110212
 - Đề tài: Nghiên cứu Kiến trúc RESTful Web API trong Xây dựng Phần mềm Quản lý Bán hàng - Cửa hàng Bách hóa Xanh An Phước
 - Công nghệ: ASP.NET Core Web API và Windows Forms
+
+## Buổi 5 – ADO.NET, Stored Procedure và SqlTransaction
+
+Migration Lab 5 tiếp tục schema và dữ liệu mẫu của Buổi 3, bao gồm 15 dòng mẫu mỗi bảng. Cột giá bán của Products là `SellingPrice`. Với khách vãng lai, `Orders.CustomerId` được phép NULL và không cộng điểm thưởng.
+
+### API thực hành
+
+| Phương thức | Endpoint | Chức năng |
+|---|---|---|
+| GET | `/api/ado-products/count` | Đếm sản phẩm bằng ExecuteScalar |
+| PUT | `/api/ado-products/{id}/stock` | Cập nhật tồn kho bằng ExecuteNonQuery, body có stockQuantity |
+| GET | `/api/ado-products` | Đọc danh sách bằng SqlDataReader |
+| GET | `/api/ado-products/barcode/{barcode}` | Tra cứu mã vạch bằng SqlParameter |
+| GET | `/api/ado-products/disconnected-cache` | Tải danh sách qua SqlDataAdapter và DataTable |
+| GET | `/api/ado-products/filter-stock?minStock=50` | Lọc tồn kho dưới ngưỡng |
+| GET | `/api/ado-products/category-counts` | Thống kê theo nhóm hàng bằng DataTable |
+| POST | `/api/ado-products/rollback-demo/{id}` | Thử trừ kho rồi rollback |
+| GET | `/api/reports/revenue-by-cashier` | Báo cáo doanh thu theo thu ngân |
+| GET | `/api/reports/revenue-by-date-range?fromDate=2026-06-07&toDate=2026-06-07` | Doanh thu theo khoảng ngày, bao gồm ngày kết thúc |
+| GET | `/api/reports/top-selling-products` | Top 5 mặt hàng bán chạy |
+| POST | `/api/checkout` | Thanh toán, trừ kho và cộng điểm trong SqlTransaction |
+| DELETE | `/api/checkout/cancel/{orderId}` | Hủy hóa đơn và hoàn trả tồn kho, điểm thưởng (Admin) |
+
+Các stored procedure `dbo.sp_GetRevenueByCashier`, `dbo.sp_GetRevenueByDateRange` và `dbo.sp_GetTop5SellingProducts` được tạo khi áp dụng migration. API báo cáo dành cho Admin. Admin và Cashier có thể thực hiện thanh toán; tên thu ngân lấy từ JWT và đơn giá lấy trực tiếp từ SQL Server.
+
+Ví dụ thanh toán với dữ liệu mẫu:
+
+```json
+{
+  "customerId": 1,
+  "items": [
+    { "productId": 101, "quantity": 2 },
+    { "productId": 105, "quantity": 3 }
+  ]
+}
+```
+
+Đăng nhập Admin hoặc Cashier, nhập JWT vào Swagger rồi gọi POST. Thử số lượng lớn hơn tồn kho (ví dụ 999) ở món thứ hai để kiểm tra rollback. Hóa đơn thành công có thể hủy qua API Admin để hoàn trả tồn kho và điểm thưởng. WinForms POS dùng API ADO.NET; màn hình báo cáo hiển thị dữ liệu từ stored procedure.
+
+### Chạy bài tập Console ADO.NET
+
+```powershell
+dotnet run --project MiniSupermarket.AdoNetDemo -- count
+dotnet run --project MiniSupermarket.AdoNetDemo -- list
+dotnet run --project MiniSupermarket.AdoNetDemo -- stock 101 90
+dotnet run --project MiniSupermarket.AdoNetDemo -- rollback 101
+```
+
+Lệnh stock ghi số lượng tồn kho được nhập; kiểm tra số lượng hiện tại trước khi chạy. Lệnh rollback chỉ mô phỏng giao dịch và hoàn tác.

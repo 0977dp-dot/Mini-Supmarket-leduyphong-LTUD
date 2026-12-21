@@ -129,13 +129,13 @@ public class ProductsController(SupermarketDbContext db) : ControllerBase
     {
         product.Barcode = request.Barcode.Trim();
         product.ProductName = request.ProductName.Trim();
-        product.Price = (request.SellingPrice ?? request.Price)!.Value;
+        product.SellingPrice = (request.SellingPrice ?? request.Price)!.Value;
         product.StockQuantity = request.StockQuantity;
         product.CategoryId = request.CategoryId;
     }
 
     private static ProductResponse ToResponse(Product product) => new(
-        product.ProductId, product.Barcode, product.ProductName, product.Price, product.Price,
+        product.ProductId, product.Barcode, product.ProductName, product.SellingPrice, product.SellingPrice,
         product.StockQuantity, product.CategoryId);
 }
 

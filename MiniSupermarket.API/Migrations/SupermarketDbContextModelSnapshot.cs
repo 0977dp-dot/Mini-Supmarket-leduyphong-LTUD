@@ -41,6 +41,9 @@ namespace MiniSupermarket.API.Migrations
 
                     b.HasKey("CategoryId");
 
+                    b.HasIndex("CategoryName")
+                        .IsUnique();
+
                     b.ToTable("Categories");
 
                     b.HasData(
@@ -76,63 +79,63 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CategoryId = 6,
+                            CategoryId = 101,
                             CategoryName = "Rau củ tươi",
-                            Description = "Rau xanh, củ quả Đà Lạt"
+                            Description = "Rau xanh, củ quả dùng trong bữa ăn hằng ngày"
                         },
                         new
                         {
-                            CategoryId = 7,
+                            CategoryId = 102,
                             CategoryName = "Trái cây",
                             Description = "Trái cây tươi theo mùa"
                         },
                         new
                         {
-                            CategoryId = 8,
+                            CategoryId = 103,
                             CategoryName = "Thịt tươi",
                             Description = "Thịt heo, bò, gà đóng khay"
                         },
                         new
                         {
-                            CategoryId = 9,
+                            CategoryId = 104,
                             CategoryName = "Thủy hải sản",
                             Description = "Cá, tôm và hải sản tươi"
                         },
                         new
                         {
-                            CategoryId = 10,
+                            CategoryId = 105,
                             CategoryName = "Trứng gia cầm",
                             Description = "Trứng gà, trứng vịt"
                         },
                         new
                         {
-                            CategoryId = 11,
+                            CategoryId = 106,
                             CategoryName = "Gạo & Ngũ cốc",
-                            Description = "Gạo ST25, đậu, ngũ cốc"
+                            Description = "Gạo, bột và các loại hạt"
                         },
                         new
                         {
-                            CategoryId = 12,
+                            CategoryId = 107,
                             CategoryName = "Thực phẩm đông lạnh",
-                            Description = "Xúc xích, cá viên, chả giò"
+                            Description = "Thực phẩm bảo quản đông lạnh"
                         },
                         new
                         {
-                            CategoryId = 13,
-                            CategoryName = "Đồ hộp & Chế biến",
-                            Description = "Cá hộp, thịt hộp, pate"
+                            CategoryId = 108,
+                            CategoryName = "Đồ hộp & Thực phẩm chế biến",
+                            Description = "Cá hộp, thịt hộp và thực phẩm chế biến"
                         },
                         new
                         {
-                            CategoryId = 14,
+                            CategoryId = 109,
                             CategoryName = "Chăm sóc cá nhân",
-                            Description = "Dầu gội, sữa tắm, kem đánh răng"
+                            Description = "Dầu gội, xà phòng, kem đánh răng"
                         },
                         new
                         {
-                            CategoryId = 15,
+                            CategoryId = 110,
                             CategoryName = "Vệ sinh nhà cửa",
-                            Description = "Nước rửa chén, bột giặt, giấy"
+                            Description = "Nước rửa chén, bột giặt, giấy vệ sinh"
                         });
                 });
 
@@ -180,7 +183,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "Quận 1, TP. HCM",
+                            Address = "Số 12, đường Nguyễn Trãi, phường Bến Thành, TP. Hồ Chí Minh",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -189,7 +192,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
-                            Address = "Quận 3, TP. HCM",
+                            Address = "Số 45, đường Võ Văn Tần, phường Xuân Hòa, TP. Hồ Chí Minh",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -198,7 +201,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
-                            Address = "Quận Gò Vấp, TP. HCM",
+                            Address = "Số 523, đường Phan Văn Trị, phường An Nhơn, TP. Hồ Chí Minh",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -206,8 +209,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 4,
-                            Address = "Khu phố 1, An Phước",
+                            CustomerId = 101,
+                            Address = "Số 18, Đường số 1, ấp Phước Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Nguyễn Ngọc Mai",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0900000101",
@@ -215,8 +218,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 5,
-                            Address = "Khu phố 2, An Phước",
+                            CustomerId = 102,
+                            Address = "Số 27, Đường số 2, ấp Thanh Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Trần Minh Khang",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0900000102",
@@ -224,8 +227,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 6,
-                            Address = "Khu phố 3, An Phước",
+                            CustomerId = 103,
+                            Address = "Số 36, Đường số 3, ấp An Lợi, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Lê Thị Thanh Hà",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0900000103",
@@ -233,8 +236,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 7,
-                            Address = "Khu phố 1, An Phước",
+                            CustomerId = 104,
+                            Address = "Số 52, Đường số 4, ấp Phước Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Phạm Quốc Bảo",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0900000104",
@@ -242,8 +245,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 8,
-                            Address = "Khu phố 4, An Phước",
+                            CustomerId = 105,
+                            Address = "Số 64, Đường số 5, ấp Tam An, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Võ Ngọc Lan",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0900000105",
@@ -251,8 +254,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 9,
-                            Address = "Khu phố 2, An Phước",
+                            CustomerId = 106,
+                            Address = "Số 75, Đường số 6, ấp Thanh Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Đặng Hoàng Nam",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0900000106",
@@ -260,8 +263,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 10,
-                            Address = "Khu phố 3, An Phước",
+                            CustomerId = 107,
+                            Address = "Số 21, Đường số 7, ấp An Lợi, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Bùi Thị Thu",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0900000107",
@@ -269,8 +272,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 11,
-                            Address = "Khu phố 4, An Phước",
+                            CustomerId = 108,
+                            Address = "Số 89, Đường số 8, ấp Tam An, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Đỗ Minh Tâm",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0900000108",
@@ -278,8 +281,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 12,
-                            Address = "Khu phố 1, An Phước",
+                            CustomerId = 109,
+                            Address = "Số 33, Đường số 9, ấp Phước Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Hồ Anh Thư",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0900000109",
@@ -287,8 +290,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 13,
-                            Address = "Khu phố 2, An Phước",
+                            CustomerId = 110,
+                            Address = "Số 46, Đường số 10, ấp Thanh Nguyên, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Ngô Văn Huy",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0900000110",
@@ -296,8 +299,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 14,
-                            Address = "Khu phố 3, An Phước",
+                            CustomerId = 111,
+                            Address = "Số 107, Đường số 11, ấp An Lợi, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Dương Khánh Linh",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0900000111",
@@ -305,8 +308,8 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            CustomerId = 15,
-                            Address = "Khu phố 4, An Phước",
+                            CustomerId = 112,
+                            Address = "Số 120, Đường số 12, ấp Tam An, xã An Phước, TP. Đồng Nai",
                             CustomerName = "Phan Đức Long",
                             MembershipRank = "Bạch Kim",
                             PhoneNumber = "0900000112",
@@ -328,7 +331,9 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<int?>("CustomerId")
                         .HasColumnType("int");
@@ -339,17 +344,17 @@ namespace MiniSupermarket.API.Migrations
                     b.Property<string>("OrderCode")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.Property<int>("RewardPoints")
-                        .HasColumnType("int");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
 
                     b.Property<int>("TotalItems")
                         .HasColumnType("int");
 
                     b.HasKey("OrderId");
-
-                    b.HasIndex("CashierUsername");
 
                     b.HasIndex("CustomerId");
 
@@ -362,11 +367,11 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             OrderId = 1,
-                            CashierUsername = "cashier01",
-                            CreatedDate = new DateTime(2026, 12, 19, 8, 0, 0, 0, DateTimeKind.Unspecified),
+                            CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 6, 7, 7, 30, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             FinalAmount = 48000m,
-                            OrderCode = "AP-20261219-001",
+                            OrderCode = "AP-20260607-001",
                             RewardPoints = 4,
                             TotalItems = 2
                         },
@@ -374,10 +379,10 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 2,
                             CashierUsername = "cashier02",
-                            CreatedDate = new DateTime(2026, 12, 19, 8, 30, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2026, 6, 7, 8, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
                             FinalAmount = 36000m,
-                            OrderCode = "AP-20261219-002",
+                            OrderCode = "AP-20260607-002",
                             RewardPoints = 3,
                             TotalItems = 3
                         },
@@ -385,10 +390,10 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 3,
                             CashierUsername = "cashier03",
-                            CreatedDate = new DateTime(2026, 12, 19, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedDate = new DateTime(2026, 6, 7, 8, 30, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
                             FinalAmount = 51000m,
-                            OrderCode = "AP-20261219-003",
+                            OrderCode = "AP-20260607-003",
                             RewardPoints = 5,
                             TotalItems = 6
                         },
@@ -396,10 +401,10 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 4,
                             CashierUsername = "cashier04",
-                            CreatedDate = new DateTime(2026, 12, 19, 9, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 4,
+                            CreatedDate = new DateTime(2026, 6, 7, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 101,
                             FinalAmount = 22500m,
-                            OrderCode = "AP-20261219-004",
+                            OrderCode = "AP-20260607-004",
                             RewardPoints = 2,
                             TotalItems = 5
                         },
@@ -407,10 +412,10 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 5,
                             CashierUsername = "cashier05",
-                            CreatedDate = new DateTime(2026, 12, 19, 10, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 5,
+                            CreatedDate = new DateTime(2026, 6, 7, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 102,
                             FinalAmount = 49000m,
-                            OrderCode = "AP-20261219-005",
+                            OrderCode = "AP-20260607-005",
                             RewardPoints = 4,
                             TotalItems = 1
                         },
@@ -418,87 +423,87 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 6,
                             CashierUsername = "cashier06",
-                            CreatedDate = new DateTime(2026, 12, 19, 10, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 6,
+                            CreatedDate = new DateTime(2026, 6, 7, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 103,
                             FinalAmount = 28000m,
-                            OrderCode = "AP-20261219-006",
+                            OrderCode = "AP-20260607-006",
                             RewardPoints = 2,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 7,
-                            CashierUsername = "cashier06",
-                            CreatedDate = new DateTime(2026, 12, 19, 11, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 7,
+                            CashierUsername = "cashier07",
+                            CreatedDate = new DateTime(2026, 6, 7, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 104,
                             FinalAmount = 50000m,
-                            OrderCode = "AP-20261219-007",
+                            OrderCode = "AP-20260607-007",
                             RewardPoints = 5,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 8,
-                            CashierUsername = "cashier01",
-                            CreatedDate = new DateTime(2026, 12, 19, 11, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 8,
+                            CashierUsername = "cashier08",
+                            CreatedDate = new DateTime(2026, 6, 7, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 105,
                             FinalAmount = 79000m,
-                            OrderCode = "AP-20261219-008",
+                            OrderCode = "AP-20260607-008",
                             RewardPoints = 7,
                             TotalItems = 1
                         },
                         new
                         {
                             OrderId = 9,
-                            CashierUsername = "cashier02",
-                            CreatedDate = new DateTime(2026, 12, 19, 12, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 9,
+                            CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 6, 7, 11, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 106,
                             FinalAmount = 95000m,
-                            OrderCode = "AP-20261219-009",
+                            OrderCode = "AP-20260607-009",
                             RewardPoints = 9,
                             TotalItems = 1
                         },
                         new
                         {
                             OrderId = 10,
-                            CashierUsername = "cashier03",
-                            CreatedDate = new DateTime(2026, 12, 19, 12, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 10,
+                            CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 6, 7, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 107,
                             FinalAmount = 64000m,
-                            OrderCode = "AP-20261219-010",
+                            OrderCode = "AP-20260607-010",
                             RewardPoints = 6,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 11,
-                            CashierUsername = "cashier04",
-                            CreatedDate = new DateTime(2026, 12, 19, 13, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 11,
+                            CashierUsername = "cashier03",
+                            CreatedDate = new DateTime(2026, 6, 7, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 108,
                             FinalAmount = 105000m,
-                            OrderCode = "AP-20261219-011",
+                            OrderCode = "AP-20260607-011",
                             RewardPoints = 10,
                             TotalItems = 1
                         },
                         new
                         {
                             OrderId = 12,
-                            CashierUsername = "cashier05",
-                            CreatedDate = new DateTime(2026, 12, 19, 13, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 12,
+                            CashierUsername = "cashier04",
+                            CreatedDate = new DateTime(2026, 6, 7, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 109,
                             FinalAmount = 78000m,
-                            OrderCode = "AP-20261219-012",
+                            OrderCode = "AP-20260607-012",
                             RewardPoints = 7,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 13,
-                            CashierUsername = "cashier06",
-                            CreatedDate = new DateTime(2026, 12, 19, 14, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 13,
+                            CashierUsername = "cashier05",
+                            CreatedDate = new DateTime(2026, 6, 7, 13, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 110,
                             FinalAmount = 57000m,
-                            OrderCode = "AP-20261219-013",
+                            OrderCode = "AP-20260607-013",
                             RewardPoints = 5,
                             TotalItems = 3
                         },
@@ -506,21 +511,21 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 14,
                             CashierUsername = "cashier06",
-                            CreatedDate = new DateTime(2026, 12, 19, 14, 30, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 14,
+                            CreatedDate = new DateTime(2026, 6, 7, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 111,
                             FinalAmount = 35000m,
-                            OrderCode = "AP-20261219-014",
+                            OrderCode = "AP-20260607-014",
                             RewardPoints = 3,
                             TotalItems = 1
                         },
                         new
                         {
                             OrderId = 15,
-                            CashierUsername = "cashier01",
-                            CreatedDate = new DateTime(2026, 12, 19, 15, 0, 0, 0, DateTimeKind.Unspecified),
-                            CustomerId = 15,
+                            CashierUsername = "cashier07",
+                            CreatedDate = new DateTime(2026, 6, 7, 14, 30, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 112,
                             FinalAmount = 56000m,
-                            OrderCode = "AP-20261219-015",
+                            OrderCode = "AP-20260607-015",
                             RewardPoints = 5,
                             TotalItems = 2
                         });
@@ -555,7 +560,12 @@ namespace MiniSupermarket.API.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderDetails");
+                    b.ToTable("OrderDetails", t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderDetails_LineTotal", "[LineTotal] = [Quantity] * [UnitPrice]");
+
+                            t.HasCheckConstraint("CK_OrderDetails_Quantity", "[Quantity] > 0");
+                        });
 
                     b.HasData(
                         new
@@ -563,7 +573,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 1,
                             LineTotal = 48000m,
                             OrderId = 1,
-                            ProductId = 1,
+                            ProductId = 101,
                             Quantity = 2,
                             UnitPrice = 24000m
                         },
@@ -572,7 +582,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 2,
                             LineTotal = 36000m,
                             OrderId = 2,
-                            ProductId = 2,
+                            ProductId = 102,
                             Quantity = 3,
                             UnitPrice = 12000m
                         },
@@ -581,7 +591,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 3,
                             LineTotal = 51000m,
                             OrderId = 3,
-                            ProductId = 3,
+                            ProductId = 103,
                             Quantity = 6,
                             UnitPrice = 8500m
                         },
@@ -590,7 +600,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 4,
                             LineTotal = 22500m,
                             OrderId = 4,
-                            ProductId = 4,
+                            ProductId = 104,
                             Quantity = 5,
                             UnitPrice = 4500m
                         },
@@ -599,7 +609,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 5,
                             LineTotal = 49000m,
                             OrderId = 5,
-                            ProductId = 5,
+                            ProductId = 105,
                             Quantity = 1,
                             UnitPrice = 49000m
                         },
@@ -608,7 +618,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 6,
                             LineTotal = 28000m,
                             OrderId = 6,
-                            ProductId = 6,
+                            ProductId = 106,
                             Quantity = 2,
                             UnitPrice = 14000m
                         },
@@ -617,7 +627,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 7,
                             LineTotal = 50000m,
                             OrderId = 7,
-                            ProductId = 7,
+                            ProductId = 107,
                             Quantity = 2,
                             UnitPrice = 25000m
                         },
@@ -626,7 +636,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 8,
                             LineTotal = 79000m,
                             OrderId = 8,
-                            ProductId = 8,
+                            ProductId = 108,
                             Quantity = 1,
                             UnitPrice = 79000m
                         },
@@ -635,7 +645,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 9,
                             LineTotal = 95000m,
                             OrderId = 9,
-                            ProductId = 9,
+                            ProductId = 109,
                             Quantity = 1,
                             UnitPrice = 95000m
                         },
@@ -644,7 +654,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 10,
                             LineTotal = 64000m,
                             OrderId = 10,
-                            ProductId = 10,
+                            ProductId = 110,
                             Quantity = 2,
                             UnitPrice = 32000m
                         },
@@ -653,7 +663,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 11,
                             LineTotal = 105000m,
                             OrderId = 11,
-                            ProductId = 11,
+                            ProductId = 111,
                             Quantity = 1,
                             UnitPrice = 105000m
                         },
@@ -662,7 +672,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 12,
                             LineTotal = 78000m,
                             OrderId = 12,
-                            ProductId = 12,
+                            ProductId = 112,
                             Quantity = 2,
                             UnitPrice = 39000m
                         },
@@ -671,7 +681,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 13,
                             LineTotal = 57000m,
                             OrderId = 13,
-                            ProductId = 13,
+                            ProductId = 113,
                             Quantity = 3,
                             UnitPrice = 19000m
                         },
@@ -680,7 +690,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 14,
                             LineTotal = 35000m,
                             OrderId = 14,
-                            ProductId = 14,
+                            ProductId = 114,
                             Quantity = 1,
                             UnitPrice = 35000m
                         },
@@ -689,7 +699,7 @@ namespace MiniSupermarket.API.Migrations
                             OrderDetailId = 15,
                             LineTotal = 56000m,
                             OrderId = 15,
-                            ProductId = 15,
+                            ProductId = 115,
                             Quantity = 2,
                             UnitPrice = 28000m
                         });
@@ -706,12 +716,12 @@ namespace MiniSupermarket.API.Migrations
                     b.Property<string>("Barcode")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("varchar(50)");
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal>("CostPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ProductName")
@@ -719,8 +729,18 @@ namespace MiniSupermarket.API.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<decimal>("SellingPrice")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int>("StockQuantity")
                         .HasColumnType("int");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Cái");
 
                     b.HasKey("ProductId");
 
@@ -729,143 +749,180 @@ namespace MiniSupermarket.API.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", t =>
+                        {
+                            t.HasCheckConstraint("CK_Products_CostPrice", "[CostPrice] >= 0");
+
+                            t.HasCheckConstraint("CK_Products_SellingPrice", "[SellingPrice] >= 0");
+
+                            t.HasCheckConstraint("CK_Products_StockQuantity", "[StockQuantity] >= 0");
+                        });
 
                     b.HasData(
                         new
                         {
-                            ProductId = 1,
+                            ProductId = 101,
                             Barcode = "8930000000019",
                             CategoryId = 1,
-                            Price = 24000m,
+                            CostPrice = 18000m,
                             ProductName = "Bánh quy bơ 150g",
-                            StockQuantity = 90
+                            SellingPrice = 24000m,
+                            StockQuantity = 90,
+                            Unit = "Gói"
                         },
                         new
                         {
-                            ProductId = 2,
+                            ProductId = 102,
                             Barcode = "8930000000026",
                             CategoryId = 2,
-                            Price = 12000m,
+                            CostPrice = 8500m,
                             ProductName = "Nước cam ép 330ml",
-                            StockQuantity = 120
+                            SellingPrice = 12000m,
+                            StockQuantity = 120,
+                            Unit = "Chai"
                         },
                         new
                         {
-                            ProductId = 3,
+                            ProductId = 103,
                             Barcode = "8930000000033",
                             CategoryId = 3,
-                            Price = 8500m,
+                            CostPrice = 6500m,
                             ProductName = "Sữa tươi tiệt trùng 180ml",
-                            StockQuantity = 180
+                            SellingPrice = 8500m,
+                            StockQuantity = 180,
+                            Unit = "Hộp"
                         },
                         new
                         {
-                            ProductId = 4,
+                            ProductId = 104,
                             Barcode = "8930000000040",
                             CategoryId = 4,
-                            Price = 4500m,
+                            CostPrice = 3000m,
                             ProductName = "Mì tôm chua cay 75g",
-                            StockQuantity = 240
+                            SellingPrice = 4500m,
+                            StockQuantity = 240,
+                            Unit = "Gói"
                         },
                         new
                         {
-                            ProductId = 5,
+                            ProductId = 105,
                             Barcode = "8930000000057",
                             CategoryId = 5,
-                            Price = 49000m,
+                            CostPrice = 39000m,
                             ProductName = "Dầu ăn thực vật 1 lít",
-                            StockQuantity = 65
+                            SellingPrice = 49000m,
+                            StockQuantity = 65,
+                            Unit = "Chai"
                         },
                         new
                         {
-                            ProductId = 6,
+                            ProductId = 106,
                             Barcode = "8930000000064",
-                            CategoryId = 6,
-                            Price = 14000m,
+                            CategoryId = 101,
+                            CostPrice = 9000m,
                             ProductName = "Cải ngọt 500g",
-                            StockQuantity = 40
+                            SellingPrice = 14000m,
+                            StockQuantity = 40,
+                            Unit = "Bó"
                         },
                         new
                         {
-                            ProductId = 7,
+                            ProductId = 107,
                             Barcode = "8930000000071",
-                            CategoryId = 7,
-                            Price = 25000m,
+                            CategoryId = 102,
+                            CostPrice = 18000m,
                             ProductName = "Chuối cau 1kg",
-                            StockQuantity = 35
+                            SellingPrice = 25000m,
+                            StockQuantity = 35,
+                            Unit = "Kg"
                         },
                         new
                         {
-                            ProductId = 8,
+                            ProductId = 108,
                             Barcode = "8930000000088",
-                            CategoryId = 8,
-                            Price = 79000m,
+                            CategoryId = 103,
+                            CostPrice = 65000m,
                             ProductName = "Thịt nạc heo 500g",
-                            StockQuantity = 25
+                            SellingPrice = 79000m,
+                            StockQuantity = 25,
+                            Unit = "Khay"
                         },
                         new
                         {
-                            ProductId = 9,
+                            ProductId = 109,
                             Barcode = "8930000000095",
-                            CategoryId = 9,
-                            Price = 95000m,
+                            CategoryId = 104,
+                            CostPrice = 75000m,
                             ProductName = "Tôm thẻ 500g",
-                            StockQuantity = 20
+                            SellingPrice = 95000m,
+                            StockQuantity = 20,
+                            Unit = "Khay"
                         },
                         new
                         {
-                            ProductId = 10,
+                            ProductId = 110,
                             Barcode = "8930000000101",
-                            CategoryId = 10,
-                            Price = 32000m,
+                            CategoryId = 105,
+                            CostPrice = 24500m,
                             ProductName = "Trứng gà 10 quả",
-                            StockQuantity = 45
+                            SellingPrice = 32000m,
+                            StockQuantity = 45,
+                            Unit = "Vỉ"
                         },
                         new
                         {
-                            ProductId = 11,
+                            ProductId = 111,
                             Barcode = "8930000000118",
-                            CategoryId = 11,
-                            Price = 105000m,
+                            CategoryId = 106,
+                            CostPrice = 88000m,
                             ProductName = "Gạo thơm 5kg",
-                            StockQuantity = 55
+                            SellingPrice = 105000m,
+                            StockQuantity = 55,
+                            Unit = "Túi"
                         },
                         new
                         {
-                            ProductId = 12,
+                            ProductId = 112,
                             Barcode = "8930000000125",
-                            CategoryId = 12,
-                            Price = 39000m,
+                            CategoryId = 107,
+                            CostPrice = 29000m,
                             ProductName = "Cá viên đông lạnh 500g",
-                            StockQuantity = 60
+                            SellingPrice = 39000m,
+                            StockQuantity = 60,
+                            Unit = "Gói"
                         },
                         new
                         {
-                            ProductId = 13,
+                            ProductId = 113,
                             Barcode = "8930000000132",
-                            CategoryId = 13,
-                            Price = 19000m,
+                            CategoryId = 108,
+                            CostPrice = 14000m,
                             ProductName = "Cá mòi sốt cà 155g",
-                            StockQuantity = 90
+                            SellingPrice = 19000m,
+                            StockQuantity = 90,
+                            Unit = "Hộp"
                         },
                         new
                         {
-                            ProductId = 14,
+                            ProductId = 114,
                             Barcode = "8930000000149",
-                            CategoryId = 14,
-                            Price = 35000m,
+                            CategoryId = 109,
+                            CostPrice = 27000m,
                             ProductName = "Kem đánh răng bạc hà 180g",
-                            StockQuantity = 45
+                            SellingPrice = 35000m,
+                            StockQuantity = 45,
+                            Unit = "Tuýp"
                         },
                         new
                         {
-                            ProductId = 15,
+                            ProductId = 115,
                             Barcode = "8930000000156",
-                            CategoryId = 15,
-                            Price = 28000m,
+                            CategoryId = 110,
+                            CostPrice = 20000m,
                             ProductName = "Nước rửa chén chanh 750ml",
-                            StockQuantity = 70
+                            SellingPrice = 28000m,
+                            StockQuantity = 70,
+                            Unit = "Chai"
                         });
                 });
 
@@ -883,7 +940,9 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -910,16 +969,16 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 1,
-                            FullName = "Nguyễn Quản Trị",
+                            FullName = "Lê Quang Minh",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAELEStA3LhvEbfeeD1Lf8PuQDNFEIL5UbfXAzzp1Je37UzABkasOGswKAv7ojK2IyRg==",
                             Role = "Admin",
-                            Username = "admin01"
+                            Username = "admin"
                         },
                         new
                         {
                             UserId = 2,
-                            FullName = "Trần Giám Đốc",
+                            FullName = "Nguyễn Thị Minh Anh",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEAwdoSIUGbjxL8K9T1tk/xMJoLAtYSFFjj3N7WxEnG9Wr+OVwY3ofE5cVmS6oisqNA==",
                             Role = "Admin",
@@ -928,16 +987,16 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 3,
-                            FullName = "Lê Thu Ngân",
+                            FullName = "Trần Hoài An",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEO2UA2+wVgsGYK1jUsbeemYyElugB/0fbdlpk4Bmg0czIgEJ9HoxE9zkK8CTFvIrWQ==",
                             Role = "Cashier",
-                            Username = "cashier01"
+                            Username = "cashier"
                         },
                         new
                         {
                             UserId = 4,
-                            FullName = "Phạm Bán Hàng",
+                            FullName = "Phạm Gia Hân",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEE7GKiPDNUTkj7H8dyh0/5/wiRiRRkRMyJpc4SR6jxgF+gT6yik+bJaDb2Jb8VuZTg==",
                             Role = "Cashier",
@@ -946,7 +1005,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 5,
-                            FullName = "Hoàng Thu Ngân",
+                            FullName = "Võ Thùy Trang",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEKKQPgNyAu3aQTuFJ4yuuDnqlyk8JjJMIqyxy9YVhfRDkIE0/tY9xbJYzzN6+eAE2g==",
                             Role = "Cashier",
@@ -955,7 +1014,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 6,
-                            FullName = "Vũ Thị Quầy",
+                            FullName = "Lê Minh Phương",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEJOjnzH5R2MRVeWC3AWydA+xVbwp7xRUrEFNNX/w1q4XVonYKvi9uxPCyAy8ZXF6yg==",
                             Role = "Cashier",
@@ -964,7 +1023,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 7,
-                            FullName = "Đỗ Bán Lẻ",
+                            FullName = "Đặng Tú Uyên",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEO4KhKxuoNqDEmJiuXlvtpnq2AurChVXUCiU8+vkQGRfrCa2PTzL8PckmTtvEYxp3Q==",
                             Role = "Cashier",
@@ -973,52 +1032,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 8,
-                            FullName = "Ngô Quản Kho",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEIENpCJuSmKscHbR+TdmalXYftS+dpaVWoDGZ8pHPuncxF1hAmYY246fxZa7+Ir8Bg==",
-                            Role = "Warehouse",
-                            Username = "ware01"
-                        },
-                        new
-                        {
-                            UserId = 9,
-                            FullName = "Bùi Kiểm Kê",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFx2OLebyoiiFvENSHowV9MayTQ180ERmmpBcCKfuw6/mQhQc+LlWYgfx7OPSW1rpg==",
-                            Role = "Warehouse",
-                            Username = "ware02"
-                        },
-                        new
-                        {
-                            UserId = 10,
-                            FullName = "Dương Thủ Kho",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEGgM+1cjQsIl8QnFqhA116nCxSR0/7ZX91z7JMf080cuLbsUHfdrIG+el4X0Llfklg==",
-                            Role = "Warehouse",
-                            Username = "ware03"
-                        },
-                        new
-                        {
-                            UserId = 11,
-                            FullName = "Lý Nhập Hàng",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEK36N424EBWcKBRfeb503ArzyDyl8QoQh7dsS1cCUxJh089iUVQG2zDn9nW3QTbIUg==",
-                            Role = "Warehouse",
-                            Username = "ware04"
-                        },
-                        new
-                        {
-                            UserId = 12,
-                            FullName = "Đặng Hỗ Trợ",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQgOCNtPgRrvr1zWgw9Hu7oMr/MsocyGUh9qEK55hqjCJrUC2iOXH4Ms9PFiIE6XQ==",
-                            Role = "Admin",
-                            Username = "admin_backup"
-                        },
-                        new
-                        {
-                            UserId = 13,
-                            FullName = "Hồ Ca Chiều",
+                            FullName = "Bùi Ngọc Bích",
                             IsActive = true,
                             PasswordHash = "AQAAAAIAAYagAAAAEJPOOiD6B1Ma7GNBJBP/RFviR0ACo09MIItKPfMDvQ1qO1zZ5GiB2oyYFAcJjX/QZQ==",
                             Role = "Cashier",
@@ -1026,33 +1040,71 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            UserId = 14,
-                            FullName = "Trương Vận Chuyển",
+                            UserId = 9,
+                            FullName = "Đỗ Anh Khoa",
                             IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAEPQgOCNtPgRrvr1zWgw9Hu7oMr/MsocyGUh9qEK55hqjCJrUC2iOXH4Ms9PFiIE6XQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEeQccFEhO0wdy3T2Yqw9KZCSpnrsTOHWZClNI+LmsiDLjecRN+rhYQkj/6JidBoNw==",
+                            Role = "Cashier",
+                            Username = "cashier07"
+                        },
+                        new
+                        {
+                            UserId = 10,
+                            FullName = "Hồ Thanh Vy",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFPOzXU2xekQJpteF6UpcepnDvqLBJ1BGZTqZG1lYbPM29hmu7fH7wx7FknTLtKNFw==",
+                            Role = "Cashier",
+                            Username = "cashier08"
+                        },
+                        new
+                        {
+                            UserId = 11,
+                            FullName = "Ngô Thành Đạt",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEIENpCJuSmKscHbR+TdmalXYftS+dpaVWoDGZ8pHPuncxF1hAmYY246fxZa7+Ir8Bg==",
                             Role = "Warehouse",
-                            Username = "ware05"
+                            Username = "warehouse01"
+                        },
+                        new
+                        {
+                            UserId = 12,
+                            FullName = "Phan Quang Vinh",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEFx2OLebyoiiFvENSHowV9MayTQ180ERmmpBcCKfuw6/mQhQc+LlWYgfx7OPSW1rpg==",
+                            Role = "Warehouse",
+                            Username = "warehouse02"
+                        },
+                        new
+                        {
+                            UserId = 13,
+                            FullName = "Dương Đức Thành",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEGgM+1cjQsIl8QnFqhA116nCxSR0/7ZX91z7JMf080cuLbsUHfdrIG+el4X0Llfklg==",
+                            Role = "Warehouse",
+                            Username = "warehouse03"
+                        },
+                        new
+                        {
+                            UserId = 14,
+                            FullName = "Lý Văn Phúc",
+                            IsActive = true,
+                            PasswordHash = "AQAAAAIAAYagAAAAEK36N424EBWcKBRfeb503ArzyDyl8QoQh7dsS1cCUxJh089iUVQG2zDn9nW3QTbIUg==",
+                            Role = "Warehouse",
+                            Username = "warehouse04"
                         },
                         new
                         {
                             UserId = 15,
-                            FullName = "Mai Giám Sát",
-                            IsActive = true,
-                            PasswordHash = "AQAAAAIAAYagAAAAELEStA3LhvEbfeeD1Lf8PuQDNFEIL5UbfXAzzp1Je37UzABkasOGswKAv7ojK2IyRg==",
-                            Role = "Admin",
-                            Username = "supervisor"
+                            FullName = "Mai Hữu Khánh",
+                            IsActive = false,
+                            PasswordHash = "AQAAAAIAAYagAAAAEPQgOCNtPgRrvr1zWgw9Hu7oMr/MsocyGUh9qEK55hqjCJrUC2iOXH4Ms9PFiIE6XQ==",
+                            Role = "Warehouse",
+                            Username = "warehouse05"
                         });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Order", b =>
                 {
-                    b.HasOne("MiniSupermarket.API.Models.User", null)
-                        .WithMany()
-                        .HasForeignKey("CashierUsername")
-                        .HasPrincipalKey("Username")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
                     b.HasOne("MiniSupermarket.API.Models.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CustomerId")
@@ -1066,7 +1118,7 @@ namespace MiniSupermarket.API.Migrations
                     b.HasOne("MiniSupermarket.API.Models.Order", "Order")
                         .WithMany("OrderDetails")
                         .HasForeignKey("OrderId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MiniSupermarket.API.Models.Product", "Product")

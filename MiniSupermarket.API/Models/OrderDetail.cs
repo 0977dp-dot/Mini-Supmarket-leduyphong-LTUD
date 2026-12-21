@@ -7,14 +7,11 @@ namespace MiniSupermarket.API.Models;
 [Table("OrderDetails")]
 public class OrderDetail
 {
-    [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    [Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int OrderDetailId { get; set; }
 
     public int OrderId { get; set; }
-
     public int ProductId { get; set; }
-
     public int Quantity { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]
@@ -24,8 +21,6 @@ public class OrderDetail
     public decimal LineTotal { get; set; }
 
     [JsonIgnore]
-    public Order Order { get; set; } = null!;
-
-    [JsonIgnore]
-    public Product Product { get; set; } = null!;
+    public Order? Order { get; set; }
+    public Product? Product { get; set; }
 }

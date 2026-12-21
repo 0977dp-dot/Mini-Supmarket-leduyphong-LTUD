@@ -10,6 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is required.");
 builder.Services.AddDbContext<SupermarketDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddSingleton<AdoDatabase>();
 
 var secret = builder.Configuration["JwtSettings:Secret"];
 var keyBytes = secret is null && builder.Environment.IsDevelopment()

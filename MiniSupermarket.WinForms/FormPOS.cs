@@ -37,7 +37,7 @@ public partial class FormPOS : Form
     {
         try
         {
-            var products = await ApiClientService.Client.GetFromJsonAsync<List<ProductDto>>("products");
+            var products = await ApiClientService.Client.GetFromJsonAsync<List<ProductDto>>("ado-products/disconnected-cache");
             if (IsDisposed) return;
 
             _products = products ?? new List<ProductDto>();
@@ -103,7 +103,7 @@ public partial class FormPOS : Form
     {
         try
         {
-            var product = await ApiClientService.Client.GetFromJsonAsync<ProductDto>($"products/barcode/{Uri.EscapeDataString(barcode)}");
+            var product = await ApiClientService.Client.GetFromJsonAsync<ProductDto>($"ado-products/barcode/{Uri.EscapeDataString(barcode)}");
             if (product == null)
             {
                 MessageBox.Show("Không tìm thấy sản phẩm có mã vạch này!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -184,6 +184,13 @@ public partial class FormPOS : Form
             return;
         }
 
+        decimal total = _cart.Sum(item => item.TotalPrice);
+        if (!decimal.TryParse(txtCashReceived.Text, out decimal cash) || cash < total)
+        {
+            MessageBox.Show("Vui lòng nhập đủ tiền khách đưa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
         var orderRequest = new
         {
             CashierUsername = SessionManager.CurrentUsername,
@@ -191,21 +198,26 @@ public partial class FormPOS : Form
             Items = _cart.Select(i => new { i.ProductId, i.Quantity, i.UnitPrice }).ToList()
         };
 
-        var response = await ApiClientService.Client.PostAsJsonAsync("orders/checkout", orderRequest);
-        if (response.IsSuccessStatusCode)
+        btnCheckout.Enabled = false;
+        try
         {
-            MessageBox.Show("Thanh toán thành công và đã in hóa đơn!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using var response = await ApiClientService.Client.PostAsJsonAsync("checkout", orderRequest);
+            if (!await ApiClientService.ConfirmSuccessAsync(response, "Thanh toán thất bại từ máy chủ!")) return;
+
+            var receipt = await response.Content.ReadFromJsonAsync<CheckoutReceipt>();
             _cart.Clear();
             UpdateCartDisplay();
             txtCashReceived.Clear();
             txtCustomerPhone.Clear();
             lblCustomerName.Text = "Khách vãng lai";
             await LoadProductsAsync();
+            MessageBox.Show($"Thanh toán thành công. Mã hóa đơn: {receipt?.OrderCode}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        else
+        catch (Exception ex)
         {
-            MessageBox.Show("Thanh toán thất bại từ máy chủ!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(ex.Message, "Lỗi thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+        finally { btnCheckout.Enabled = true; }
     }
 
     private void btnClearCart_Click(object? sender, EventArgs e)
@@ -214,6 +226,8 @@ public partial class FormPOS : Form
         UpdateCartDisplay();
         txtCashReceived.Clear();
     }
+
+    private sealed record CheckoutReceipt(string OrderCode);
 }
 
 public class CartItemDto

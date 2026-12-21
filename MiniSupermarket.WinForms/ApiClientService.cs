@@ -49,7 +49,9 @@ internal static class ApiClientService
         {
             var error = await response.Content.ReadFromJsonAsync<ApiError>();
             var details = error?.Errors?.Values.SelectMany(errors => errors).ToArray();
-            message = details is { Length: > 0 } ? string.Join(Environment.NewLine, details) : error?.Message ?? message;
+            message = details is { Length: > 0 }
+                ? string.Join(Environment.NewLine, details)
+                : error?.ErrorDetail ?? error?.Message ?? message;
         }
 
         MessageBox.Show(message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -57,7 +59,7 @@ internal static class ApiClientService
     }
 
     private sealed record LoginResponse(string Token, string Role);
-    private sealed record ApiError(string? Message, Dictionary<string, string[]>? Errors);
+    private sealed record ApiError(string? Message, Dictionary<string, string[]>? Errors, string? ErrorDetail);
 
     private sealed class BearerTokenHandler() : DelegatingHandler(new HttpClientHandler())
     {
